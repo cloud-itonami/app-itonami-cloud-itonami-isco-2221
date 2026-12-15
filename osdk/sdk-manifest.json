@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-222-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2221",
+  "ontologySha256": "6b9998f439838ad3767833ef2e9cb6314054938f6f6dd1a4a5a74f323a921dfe",
+  "ontologyMetadataSha256": "5047f44841baede94f747548371e6c72d46f178f8b5cf0c2605810f540004aa5",
+  "sdkTreeSha256": "8dfbb17fa8b0e090275c41cd125e6a96acaee8d95c0cea6dbb062be8b80dd859",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ecb2ddd5c568c36d8e26b0899faaca05ec2f01b926c20fc90069578d13a0fee3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d4423bbceea98b2f0f3c6e90fbfd9baafc77b8867d82db012fe3301bfc7f1fc4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fec96a3ff6d4a832860a3f0d51e0ddc0d8cb26a67d5864e8abb4e25029318441"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDecision.ts",
+      "sha256": "8a249b5dbd747d02f3d1411c45db1d9e333d9947e46d79c4cc16cf446bc94090"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateRobotUnit.ts",
+      "sha256": "59492a4f72729a20fbde2c02e06870c4fabdda8dcb190011be40d41bb6da189a"
+    },
+    {
+      "path": "sdk/ontology/actions/captureTelemetry.ts",
+      "sha256": "c30ed9e7aad8199d5c74d2c14a82bae5bef35a08877d0a9780f9c69263ad28d5"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollPatient.ts",
+      "sha256": "b57fbcb3abad80f1f5a79a1945cc722389ccd2eb0fac12c4e859217f6ef200da"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeCareAction.ts",
+      "sha256": "bb249acd04120537878643f6eb915b2cdb4422be53d274edf126b8408a237f0d"
+    },
+    {
+      "path": "sdk/ontology/actions/signOffHighRisk.ts",
+      "sha256": "211498008dac6296c5c9873d55cc0d8e0d584408382fa484581619877e8ad241"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "276fe6d9646bcc8f714fe4490ed5675dbe6c592d7b9156854bf3462ff1edb35c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cf2a90e11d8e41177162cd8418b1ae9cd16c5bd9c8107bfff142801f1378eb96"
+    },
+    {
+      "path": "sdk/ontology/objects/CareAction.ts",
+      "sha256": "7942f6cabe82de75b9663ffc843605e97bbaf7b3e3d321ecee5cdada73c965b0"
+    },
+    {
+      "path": "sdk/ontology/objects/HomeNursingGovernor.ts",
+      "sha256": "cffebf7126c5d20b18a757a3e0771453d748163266e80a2697056f3a8dd2b57e"
+    },
+    {
+      "path": "sdk/ontology/objects/MobilityRobot.ts",
+      "sha256": "7144a96989d9fadb4e2cae83c15e950a1e6ac9d911d3ec4289a4f6f35d87e835"
+    },
+    {
+      "path": "sdk/ontology/objects/NursingActor.ts",
+      "sha256": "c34e7ce7fabdab822ee5c75321865906f6b65756f7379c6fc24576aa1c53778a"
+    },
+    {
+      "path": "sdk/ontology/objects/NursingPatient.ts",
+      "sha256": "4d03de4b05bbb9e649896f216162fbd57d48da6edd5c389d7ae489f2535436cf"
+    },
+    {
+      "path": "sdk/ontology/objects/TelemetryRecord.ts",
+      "sha256": "32a9de803b53d1b031075f1956521d4d65bea92dff662a3139867072d35cc7c0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

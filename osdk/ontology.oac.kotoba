@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2221
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.homenursingisco2221.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2221")
+  (:iri-base "https://itonami.cloud/ns/home-nursing-isco-2221#")
+
+  (class :home-nursing-isco-2221/NursingPatient
+    (:extends [:kotoba/Resource])
+    (:implements [:home-nursing-isco-2221/DomainGovernedArtifact])
+    (:primary-key :home-nursing-isco-2221/entityId)
+    (:required [:home-nursing-isco-2221/entityId :home-nursing-isco-2221/givenName :home-nursing-isco-2221/familyName :home-nursing-isco-2221/dob :home-nursing-isco-2221/careLevel :home-nursing-isco-2221/active])
+    (:invariant "No CareAction may be dispatched to a MobilityRobot unless the HomeNursingGovernor has set governorApproved=true and, for riskLevel in {high,")
+    (:meaning "governor"))
+
+  (class :home-nursing-isco-2221/CareAction
+    (:extends [:kotoba/Resource])
+    (:implements [:home-nursing-isco-2221/DomainGovernedArtifact])
+    (:primary-key :home-nursing-isco-2221/entityId)
+    (:required [:home-nursing-isco-2221/entityId :home-nursing-isco-2221/actionType :home-nursing-isco-2221/riskLevel :home-nursing-isco-2221/proposedAt :home-nursing-isco-2221/governorApproved :home-nursing-isco-2221/humanSignOff])
+    (:invariant "Every CareAction must originate from exactly one NursingActor; the proposingActor link must be non-null at creation time.")
+    (:meaning "actor"))
+
+  (class :home-nursing-isco-2221/HomeNursingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:home-nursing-isco-2221/DomainGovernedArtifact])
+    (:primary-key :home-nursing-isco-2221/entityId)
+    (:required [:home-nursing-isco-2221/entityId :home-nursing-isco-2221/governorName :home-nursing-isco-2221/policyVersion :home-nursing-isco-2221/lastEvaluatedAt :home-nursing-isco-2221/enforcementEnabled])
+    (:invariant "A MobilityRobot may only execute a CareAction when the robot's operational flag is true and batteryLevel exceeds the minimum threshold defin")
+    (:meaning "robot"))
+
+  (class :home-nursing-isco-2221/MobilityRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:home-nursing-isco-2221/DomainGovernedArtifact])
+    (:primary-key :home-nursing-isco-2221/entityId)
+    (:required [:home-nursing-isco-2221/entityId :home-nursing-isco-2221/robotModel :home-nursing-isco-2221/batteryLevel :home-nursing-isco-2221/lastCalibratedAt :home-nursing-isco-2221/operational])
+    (:invariant "Every TelemetryRecord must be linked to exactly one NursingPatient and must have a capturedAt timestamp that falls within the active care pe")
+    (:meaning "telemetry"))
+
+  (class :home-nursing-isco-2221/NursingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:home-nursing-isco-2221/DomainGovernedArtifact])
+    (:primary-key :home-nursing-isco-2221/entityId)
+    (:required [:home-nursing-isco-2221/entityId :home-nursing-isco-2221/licenseNumber :home-nursing-isco-2221/displayName :home-nursing-isco-2221/practiceStartedAt :home-nursing-isco-2221/active])
+    (:invariant "A NursingActor must hold a valid licenseNumber and active=true before any CareAction may be proposed under their practice.")
+    (:meaning "actor"))
+
+  (class :home-nursing-isco-2221/TelemetryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:home-nursing-isco-2221/DomainGovernedArtifact])
+    (:primary-key :home-nursing-isco-2221/entityId)
+    (:required [:home-nursing-isco-2221/entityId :home-nursing-isco-2221/metricName :home-nursing-isco-2221/metricValue :home-nursing-isco-2221/capturedAt :home-nursing-isco-2221/source])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single telemetry event captured during a home nursing visit, including vitals and robot sensor data."))
+
+  (relation :home-nursing-isco-2221/patientCareActions
+    (:from :home-nursing-isco-2221/NursingPatient)
+    (:to :home-nursing-isco-2221/CareAction)
+    (:foreign-key :home-nursing-isco-2221/entityId))
+
+  (relation :home-nursing-isco-2221/governorGatesAction
+    (:from :home-nursing-isco-2221/HomeNursingGovernor)
+    (:to :home-nursing-isco-2221/CareAction)
+    (:foreign-key :home-nursing-isco-2221/entityId))
+
+  (relation :home-nursing-isco-2221/actorProposesAction
+    (:from :home-nursing-isco-2221/NursingActor)
+    (:to :home-nursing-isco-2221/CareAction)
+    (:foreign-key :home-nursing-isco-2221/entityId))
+
+  (relation :home-nursing-isco-2221/robotExecutesAction
+    (:from :home-nursing-isco-2221/MobilityRobot)
+    (:to :home-nursing-isco-2221/CareAction)
+    (:foreign-key :home-nursing-isco-2221/entityId))
+
+  (relation :home-nursing-isco-2221/patientTelemetryRecords
+    (:from :home-nursing-isco-2221/NursingPatient)
+    (:to :home-nursing-isco-2221/TelemetryRecord)
+    (:foreign-key :home-nursing-isco-2221/entityId))
+
+  (action :home-nursing-isco-2221/propose-care-action
+    (:target :home-nursing-isco-2221/CareAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the nursing actor to propose a new care action for governor review."))
+
+  (action :home-nursing-isco-2221/approve-governor-decision
+    (:target :home-nursing-isco-2221/CareAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the independent governor's approval or rejection of a proposed care action."))
+
+  (action :home-nursing-isco-2221/sign-off-high-risk
+    (:target :home-nursing-isco-2221/CareAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Obtains human sign-off for high or safety-critical actions before robot execution."))
+
+  (action :home-nursing-isco-2221/calibrate-robot-unit
+    (:target :home-nursing-isco-2221/MobilityRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a calibration cycle for the mobility/telepresence robot."))
+
+  (action :home-nursing-isco-2221/capture-telemetry
+    (:target :home-nursing-isco-2221/TelemetryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new telemetry measurement from robot sensors or patient-reported data."))
+
+  (action :home-nursing-isco-2221/enroll-patient
+    (:target :home-nursing-isco-2221/NursingPatient)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new patient into the home nursing practice with initial care level assessment."))
+
+)
