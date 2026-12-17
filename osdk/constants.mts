@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2221" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-222-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.homenursingisco2221" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2221" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2221" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Home Nursing Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an independently licensed nurse operating a home-visit nursing practice where a mobility/telepresence robot performs physical in-home support under an actor that proposes care actions and" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/home-nursing-isco-2221-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2221 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2221: cloud-itonami-isco-2221" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2221ToRepositoryAnchor",
+    "fromObject": "Isco2221SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2221ToCanonicalParent",
+    "fromObject": "Isco2221SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2221-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "NursingPatient": "entityId",
-  "CareAction": "entityId",
-  "HomeNursingGovernor": "entityId",
-  "MobilityRobot": "entityId",
-  "NursingActor": "entityId",
-  "TelemetryRecord": "entityId"
+  "Isco2221SchemeEntry": "schemeEntryId",
+  "Isco2221ConceptNode": "conceptNodeId",
+  "Isco2221CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2221Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-care-action": {
-    "objectType": "CareAction",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2221SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-governor-decision": {
-    "objectType": "CareAction",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco2221ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "sign-off-high-risk": {
-    "objectType": "CareAction",
-    "primaryKey": "entityId"
-  },
-  "calibrate-robot-unit": {
-    "objectType": "MobilityRobot",
-    "primaryKey": "entityId"
-  },
-  "capture-telemetry": {
-    "objectType": "TelemetryRecord",
-    "primaryKey": "entityId"
-  },
-  "enroll-patient": {
-    "objectType": "NursingPatient",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2221CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

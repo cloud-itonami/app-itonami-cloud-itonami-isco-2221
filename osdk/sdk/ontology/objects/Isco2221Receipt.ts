@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NursingPatient } from './NursingPatient.js';
-import type { HomeNursingGovernor } from './HomeNursingGovernor.js';
-import type { NursingActor } from './NursingActor.js';
-import type { MobilityRobot } from './MobilityRobot.js';
+import type { Isco2221SchemeEntry } from './Isco2221SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareAction {
+export namespace Isco2221Receipt {
   export type PropertyKeys =
-    | 'actionType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'humanSignOff'
-    | 'proposedAt'
-    | 'riskLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingEntity: $SingleLinkAccessor<HomeNursingGovernor>;
-    readonly patient: $SingleLinkAccessor<NursingPatient>;
-    readonly proposingActor: $SingleLinkAccessor<NursingActor>;
-    readonly robotUnit: $SingleLinkAccessor<MobilityRobot>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2221SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace CareAction {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,27 +70,39 @@ export namespace CareAction {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HumanSignOff'
+     *   display name: 'ReceiptId'
      */
-    readonly humanSignOff: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RootCid'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,38 +115,44 @@ export namespace CareAction {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareAction, CareAction.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2221Receipt, Isco2221Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareAction.Props = keyof CareAction.Props,
-  > = $Osdk.Instance<CareAction, OPTIONS, K>;
+    K extends keyof Isco2221Receipt.Props = keyof Isco2221Receipt.Props,
+  > = $Osdk.Instance<Isco2221Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareAction.Props = keyof CareAction.Props,
+    K extends keyof Isco2221Receipt.Props = keyof Isco2221Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareAction extends $ObjectTypeDefinition {
+export interface Isco2221Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareAction';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2221Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareAction.ObjectSet;
-    props: CareAction.Props;
-    linksType: CareAction.Links;
-    strictProps: CareAction.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CareAction';
-    description: 'A proposed nursing intervention such as vitals capture, medication handling, wound care, or lifting assist.';
-    displayName: 'Care Action';
+    objectSet: Isco2221Receipt.ObjectSet;
+    props: Isco2221Receipt.Props;
+    linksType: Isco2221Receipt.Links;
+    strictProps: Isco2221Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2221Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2221.';
+    displayName: 'ISCO-2221 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,27 +160,24 @@ export interface CareAction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingEntity: $ObjectMetadata.Link<HomeNursingGovernor, false>;
-      patient: $ObjectMetadata.Link<NursingPatient, false>;
-      proposingActor: $ObjectMetadata.Link<NursingActor, false>;
-      robotUnit: $ObjectMetadata.Link<MobilityRobot, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2221SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface CareAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,27 +205,39 @@ export interface CareAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HumanSignOff'
+       *   display name: 'ReceiptId'
        */
-      humanSignOff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RootCid'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,22 +250,28 @@ export interface CareAction extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareAction';
+    rid: 'ri.Isco2221Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareAction = {
+export const Isco2221Receipt = {
   type: 'object',
-  apiName: 'CareAction',
+  apiName: 'Isco2221Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareAction',
+    rid: 'ri.Isco2221Receipt',
   },
-} satisfies CareAction & { internalDoNotUseMetadata: { rid: string } } as CareAction;
+} satisfies Isco2221Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2221Receipt;
